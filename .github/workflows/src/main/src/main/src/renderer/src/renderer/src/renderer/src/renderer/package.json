@@ -1,0 +1,36 @@
+{
+  "name": "rock-studio-screen-recorder",
+  "version": "1.0.0",
+  "description": "ROCK STUDIO | Screen Recorder (CYBER EDITION, 2026-2027)",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64 --ia32"
+  },
+  "build": {
+    "appId": "com.rockstudio.screenrecorder",
+    "productName": "ROCK STUDIO Screen Recorder",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
