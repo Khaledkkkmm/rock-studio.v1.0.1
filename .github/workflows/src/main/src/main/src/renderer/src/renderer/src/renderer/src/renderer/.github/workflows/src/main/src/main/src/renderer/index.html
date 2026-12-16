@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROCK STUDIO | Screen Recorder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <div id="activationScreen" class="activation-screen">
+    <div class="activation-card">
+      <canvas id="activationLionCanvas" width="140" height="140"></canvas>
+      <h1>ROCK STUDIO | CYBER EDITION</h1>
+      <p>إصدار 2026-2027 — تفعيل محطة تسجيل الشاشة</p>
+      <input id="licenseInput" type="text" placeholder="أدخل مفتاح التفعيل (أو اتركه واضغط تفعيل)" />
+      <button id="activateBtn" class="btn-red">تفعيل والدخول</button>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <canvas id="sidebarLionCanvas" width="90" height="90"></canvas>
+        <div class="brand-title">ROCK STUDIO</div>
+        <span class="rec-badge" id="recStatusBadge">● REC READY</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="studio">استوديو التسجيل</button>
+        <button class="nav-item" data-page="gallery">المعرض</button>
+        <button class="nav-item" data-page="settings">الإعدادات</button>
+        <button class="nav-item" data-page="about">حول التطبيق</button>
+      </nav>
+
+      <div class="sys-stats">
+        <div>المعالج (CPU): <strong id="cpuStat">0%</strong></div>
+        <div>الذاكرة (RAM): <strong id="ramStat">0%</strong></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="page-studio" class="page active">
+        <header class="top-bar">
+          <h2>تسجيل الشاشة والصوت</h2>
+          <div class="top-actions">
+            <button id="themeToggleBtn" class="btn-outline">تبديل المظهر</button>
+            <button id="recordButton" class="btn-red">بدء التسجيل</button>
+          </div>
+        </header>
+
+        <div class="studio-grid">
+          <div class="preview-card">
+            <video id="livePreview" autoplay muted playsinline></video>
+            <div class="timer-bar">المدة: <span id="recordTimer">00:00:00</span></div>
+          </div>
+
+          <div class="controls-card">
+            <label>مصدر الشاشة / النافذة</label>
+            <select id="sourceSelect"></select>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="micAudioCheck" checked />
+              <span>تفعيل الميكروفون</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="systemAudioCheck" />
+              <span>محاولة التقاط صوت النظام</span>
+            </label>
+
+            <label>معدل الإطارات (FPS)</label>
+            <select id="fpsSelect">
+              <option value="30">30 FPS</option>
+              <option value="60" selected>60 FPS</option>
+            </select>
+
+            <label>معدل البت (Bitrate)</label>
+            <select id="bitrateSelect">
+              <option value="4000000">4 Mbps (قياسي)</option>
+              <option value="8000000" selected>8 Mbps (عالي)</option>
+              <option value="14000000">14 Mbps (فائق)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-gallery" class="page">
+        <header class="top-bar">
+          <h2>معرض التسجيلات</h2>
+          <button id="refreshGalleryBtn" class="btn-outline">تحديث القائمة</button>
+        </header>
+        <video id="galleryPlayer" controls class="gallery-player hidden"></video>
+        <div id="recordingsList" class="recordings-list"></div>
+      </section>
+
+      <section id="page-settings" class="page">
+        <header class="top-bar">
+          <h2>إعدادات الحفظ</h2>
+        </header>
+        <div class="settings-card">
+          <label>مجلد حفظ التسجيلات</label>
+          <div class="folder-row">
+            <input id="saveFolderInput" type="text" readonly placeholder="المجلد الافتراضي (Videos/ROCK STUDIO Recordings)" />
+            <button id="chooseFolderBtn" class="btn-red">اختيار مجلد</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-about" class="page">
+        <header class="top-bar">
+          <h2>حول التطبيق</h2>
+        </header>
+        <div class="about-card">
+          <canvas id="aboutLionCanvas" width="120" height="120"></canvas>
+          <h3>ROCK STUDIO | Screen Recorder (CYBER EDITION, 2026-2027)</h3>
+          <p>المطور: KHALED ABD EL MONIEM - CYBER DEV TEAM</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="lion-canvas.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
