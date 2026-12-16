@@ -1,0 +1,297 @@
+:root {
+  --accent-red: #e11d48;
+  --accent-red-hover: #be123c;
+  --bg-dark: #0b0d12;
+  --panel-dark: #141821;
+  --text-dark: #f8fafc;
+  --border-dark: #262d3d;
+  --bg-light: #f4f6f9;
+  --panel-light: #ffffff;
+  --text-light: #0f172a;
+  --border-light: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body.theme-dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+body.theme-light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.btn-red,
+#recordButton,
+.recording-button,
+.rec-badge {
+  background-color: var(--accent-red);
+  color: #ffffff;
+  border: 1px solid var(--accent-red);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-red:hover,
+#recordButton:hover {
+  background-color: var(--accent-red-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--accent-red);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.activation-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.activation-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel-dark);
+  border: 1px solid var(--accent-red);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+body.theme-light .activation-card {
+  background: var(--panel-light);
+}
+
+.activation-card input,
+.controls-card select,
+.folder-row input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+}
+
+body.theme-light .activation-card input,
+body.theme-light .controls-card select,
+body.theme-light .folder-row input {
+  border-color: var(--border-light);
+  background: #f8fafc;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--panel-dark);
+  border-left: 1px solid var(--border-dark);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+body.theme-light .sidebar {
+  background: var(--panel-light);
+  border-left-color: var(--border-light);
+}
+
+.brand-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.rec-badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+.rec-badge.is-recording {
+  animation: pulseRed 1.1s infinite;
+}
+
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  text-align: right;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+#recordButton {
+  padding: 10px 18px;
+  font-weight: 700;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+
+.preview-card,
+.controls-card,
+.settings-card,
+.about-card {
+  background: var(--panel-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+body.theme-light .preview-card,
+body.theme-light .controls-card,
+body.theme-light .settings-card,
+body.theme-light .about-card {
+  background: var(--panel-light);
+  border-color: var(--border-light);
+}
+
+#livePreview,
+.gallery-player {
+  width: 100%;
+  border-radius: 8px;
+  background: #000000;
+  aspect-ratio: 16 / 9;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.folder-row {
+  display: flex;
+  gap: 10px;
+}
+
+.folder-row button {
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.recordings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.recording-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--panel-dark);
+  border: 1px solid var(--border-dark);
+  gap: 12px;
+}
+
+body.theme-light .recording-item {
+  background: var(--panel-light);
+  border-color: var(--border-light);
+}
+
+.recording-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.recording-actions button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-red);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.recording-actions button.delete-btn {
+  background: var(--accent-red);
+  color: #ffffff;
+}
